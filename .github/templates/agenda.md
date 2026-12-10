@@ -32,6 +32,7 @@ Reports from Special Interest Groups (5 mins) | SIG members | |
 Any other business (add comments below to suggest topics) | TDC | |
 [Approved spec PRs](https://github.com/OAI/OpenAPI-Specification/pulls?q=is%3Apr+is%3Aopen+review%3Aapproved) | @OAI/tsc | |
 [Spec Publishing PRs](https://github.com/OAI/spec.openapis.org/pulls) | @OAI/tsc | |
+[Learning site PRs](https://github.com/OAI/learn.openapis.org/pulls) | @OAI/tsc | |
 Identify next week's meeting host (2 mins) | All | Comment on next week's agenda |
 
 /cc [@OAI/tsc](https://github.com/orgs/OAI/teams/tsc) please suggest items for inclusion.

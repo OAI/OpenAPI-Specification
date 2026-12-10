@@ -1,0 +1,11 @@
+openapi: 3.2.0
+info:
+  title: path parameter using content must be required
+  version: 1.0.0
+components:
+  parameters:
+    BadPath:
+      name: bad_path
+      in: path
+      content:
+        text/plain: {}

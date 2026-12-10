@@ -419,10 +419,14 @@ $defs:
             in:
               const: path
         then:
+          required:
+            - required
           properties:
             name:
               $comment: 'see OAS 3.2.0 §4.8.2'
               pattern: '^[^{}]+$'
+            required:
+              const: true
       - if:
           properties:
             in:
@@ -453,23 +457,17 @@ $defs:
                   const: path
             then:
               properties:
-                name:
-                  pattern: '^[^{}]+$'
                 style:
                   default: simple
                   enum:
                     - matrix
                     - label
                     - simple
-                required:
-                  const: true
                 explode:
                   default: false
                 allowReserved:
                   type: boolean
                   default: false
-              required:
-                - required
 
           styles-for-header:
             if:

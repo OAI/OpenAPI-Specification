@@ -25,6 +25,11 @@ components:
       properties:
         type:
           const: foo
+    Bar:
+      type: object
+      properties:
+        type:
+          const: bar
   pathItems:
     myPathItem:
       post:

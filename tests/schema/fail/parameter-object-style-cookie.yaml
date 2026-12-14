@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info:
+  title: cookie style is not supported in 3.1
+  version: 1.0.0
+components:
+  parameters:
+    style_cookie:
+      name: my_cookie_cookie
+      in: cookie
+      style: cookie
+      schema: {}

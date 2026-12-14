@@ -1,6 +1,6 @@
 openapi: 3.3.0
 info:
-  title: api
+  title: allowReserved not valid for path parameters
   version: 1.0.0
 components:
   parameters:

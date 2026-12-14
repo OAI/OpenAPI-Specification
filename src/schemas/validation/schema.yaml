@@ -479,9 +479,6 @@ $defs:
                     - simple
                 explode:
                   default: false
-                allowReserved:
-                  type: boolean
-                  default: false
 
           styles-for-header:
             if:

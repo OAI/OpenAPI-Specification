@@ -48,6 +48,18 @@ paths:
     head: {}
     options: {}
     trace: {}
+  /things/{thingId}:
+    parameters:
+      - name: thingId
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      operationId: getThing
+      responses:
+        '200':
+          $ref: '#/components/responses/ThingResponse'
 components:
   callbacks:
     transactionCallback:

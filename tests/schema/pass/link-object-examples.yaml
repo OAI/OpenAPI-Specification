@@ -64,3 +64,49 @@ paths:
       responses:
         '200':
           description: the user's address
+  /users/{userUuid}/address-by-uuid:
+    parameters:
+      - name: userUuid
+        in: path
+        required: true
+        description: the user identifier, as uuid
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getUserAddressByUUID
+      responses:
+        '200':
+          description: the user's address
+  /users/{id}/query:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: the user identifier, as userId
+        schema:
+          type: string
+    post:
+      operationId: queryUserWithBody
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+      responses:
+        '200':
+          description: the query result
+  /2.0/repositories/{username}:
+    parameters:
+      - name: username
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      responses:
+        '200':
+          description: repositories owned by the user

@@ -337,15 +337,37 @@ $defs:
         - schema
       - required:
         - content
-    if:
-      properties:
-        in:
-          const: query
-    then:
-      properties:
-        allowEmptyValue:
-          default: false
-          type: boolean
+    allOf:
+      - if:
+          properties:
+            in:
+              const: query
+        then:
+          properties:
+            allowEmptyValue:
+              default: false
+              type: boolean
+      - if:
+          properties:
+            in:
+              const: path
+        then:
+          required:
+            - required
+          properties:
+            name:
+              pattern: '^[^{}]+$'
+            required:
+              const: true
+      - if:
+          properties:
+            in:
+              const: header
+        then:
+          properties:
+            name:
+              $comment: 'see RFC9110 §5.1'
+              $ref: '#/$defs/token'
     dependentSchemas:
       schema:
         properties:
@@ -368,20 +390,14 @@ $defs:
                   const: path
             then:
               properties:
-                name:
-                  pattern: '^[^{}]+$'
                 style:
                   default: simple
                   enum:
                     - matrix
                     - label
                     - simple
-                required:
-                  const: true
                 explode:
                   default: false
-              required:
-                - required
 
           styles-for-header:
             if:
@@ -425,7 +441,11 @@ $defs:
                 style:
                   default: form
                   const: form
-              $ref: '#/$defs/explode-for-form'
+                explode:
+                  default: true
+                allowReserved:
+                  type: boolean
+                  default: false
 
     $ref: '#/$defs/specification-extensions'
     unevaluatedProperties: false
@@ -467,7 +487,12 @@ $defs:
       $ref: '#/$defs/request-body'
 
   content:
-    $comment: https://spec.openapis.org/oas/v3.1#fixed-fields-10
+    $comment: |
+      The `content` object is a property of:
+      Parameter Object: https://spec.openapis.org/oas/v3.1#parameter-object
+      Request Body Object: https://spec.openapis.org/oas/v3.1#request-body-object
+      Response Object: https://spec.openapis.org/oas/v3.1#response-object
+      Header Object: https://spec.openapis.org/oas/v3.1#header-object
     type: object
     additionalProperties:
       $ref: '#/$defs/media-type'
@@ -498,6 +523,8 @@ $defs:
         type: string
       headers:
         type: object
+        propertyNames:
+          $ref: '#/$defs/token'
         additionalProperties:
           $ref: '#/$defs/header-or-reference'
       style:
@@ -557,6 +584,8 @@ $defs:
         type: string
       headers:
         type: object
+        propertyNames:
+          $ref: '#/$defs/token'
         additionalProperties:
           $ref: '#/$defs/header-or-reference'
       content:
@@ -977,3 +1006,8 @@ $defs:
       properties:
         explode:
           default: false
+
+  token:
+    $comment: see https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.2
+    type: string
+    pattern: ^[0-9A-Za-z!#$%&'*+.^_`|~-]+$
